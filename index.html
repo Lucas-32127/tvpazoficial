@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Paz Angola — Portal Oficial &amp; Painel ADM</title>
+
+  <!-- Cabeçalhos e Proteções de Cibersegurança -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' https: data: blob:;
+    script-src 'self' 'unsafe-inline' https:;
+    style-src 'self' 'unsafe-inline' https:;
+    img-src 'self' https: data: blob:;
+    media-src 'self' https: blob:;
+    frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://web.facebook.com;
+    connect-src 'self' https:;
+    object-src 'none';
+    base-uri 'self';
+    frame-ancestors 'self';
+  ">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="brand-box">
+      <img src="logo.png" alt="TV Paz Angola" class="brand-logo" onerror="this.style.display='none'">
+      <div>
+        <h1>TV Paz Angola</h1>
+        <p class="brand-tagline">Informação, Fé e Transmissão em Directo</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegação Principal">
+      <a href="#sec-transmissao">Em Directo</a>
+      <a href="#sec-galeria">Galeria</a>
+      <a href="#sec-cobertura">Pedir Cobertura</a>
+      <button type="button" id="btnOpenAdmPortal" class="adm-btn adm-btn-primary adm-btn-inline">
+        Painel ADM
+      </button>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Público do Site -->
+  <main class="main-container">
+    <section id="sec-transmissao" class="card-section">
+      <h2>Transmissão em Directo</h2>
+      <div id="liveLinksList" class="links-grid"></div>
+    </section>
+
+    <section id="sec-galeria" class="card-section">
+      <h2>Galeria de Destaques</h2>
+      <div id="publicGalleryList" class="gallery-grid"></div>
+    </section>
+
+    <section id="sec-cobertura" class="card-section">
+      <h2>Solicitar Cobertura de Evento</h2>
+      <form id="coverageRequestForm" class="stack-form">
+        <div class="adm-field">
+          <label for="covNome">Nome / Organização</label>
+          <input type="text" id="covNome" required maxlength="100" placeholder="Seu nome ou instituição">
+        </div>
+        <div class="adm-field">
+          <label for="covLocal">Local e Data do Evento</label>
+          <input type="text" id="covLocal" required maxlength="150" placeholder="Ex.: Luanda / Viana — 15/12/2026">
+        </div>
+        <div class="adm-field">
+          <label for="covDetalhes">Detalhes do Evento</label>
+          <textarea id="covDetalhes" rows="3" required maxlength="500" placeholder="Descreva brevemente o evento"></textarea>
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary">Enviar Pedido via WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- Painel Administrativo (Visível apenas após autenticação válida) -->
+    <section id="admDashboardSection" class="card-section adm-secure-zone hidden">
+      <div id="admSessionBar" class="adm-session-bar">
+        <span id="admActiveUserLabel">ADM conectado</span>
+        <div class="adm-session-actions">
+          <button type="button" id="admResetCredsBtn" class="adm-btn adm-btn-secondary">Alterar Dados ADM</button>
+          <button type="button" id="admLogoutBtn" class="adm-btn adm-btn-danger">Terminar Sessão</button>
+        </div>
+      </div>
+
+      <h2>Painel de Gestão — TV Paz Angola</h2>
+
+      <div class="adm-grid-2">
+        <!-- Gestão de Links de Transmissão -->
+        <div class="sub-panel">
+          <h3>Adicionar Link de Transmissão / Canal</h3>
+          <form id="admAddLinkForm" class="stack-form">
+            <div class="adm-field">
+              <label for="admLinkTitle">Título do Canal / Link</label>
+              <input type="text" id="admLinkTitle" required maxlength="100" placeholder="Ex.: YouTube Live Oficial">
+            </div>
+            <div class="adm-field">
+              <label for="admLinkUrl">URL (https:// ou http://)</label>
+              <input type="url" id="admLinkUrl" required maxlength="500" placeholder="https://youtube.com/@tvpaz-angola">
+            </div>
+            <button type="submit" class="adm-btn adm-btn-primary">Guardar Link</button>
+          </form>
+          <ul id="admLinksManagerList" class="item-list"></ul>
+        </div>
+
+        <!-- Gestão de Galeria -->
+        <div class="sub-panel">
+          <h3>Adicionar Item à Galeria</h3>
+          <form id="admAddGalleryForm" class="stack-form">
+            <div class="adm-field">
+              <label for="admGalleryCaption">Legenda</label>
+              <input type="text" id="admGalleryCaption" required maxlength="120" placeholder="Ex.: Culto Especial de Domingo">
+            </div>
+            <div class="adm-field">
+              <label for="admGalleryImageUrl">URL da Imagem (https://)</label>
+              <input type="url" id="admGalleryImageUrl" required maxlength="500" placeholder="https://exemplo.com/imagem.jpg">
+            </div>
+            <button type="submit" class="adm-btn adm-btn-primary">Publicar na Galeria</button>
+          </form>
+          <ul id="admGalleryManagerList" class="item-list"></ul>
+        </div>
+      </div>
+
+      <!-- Registo de Auditoria de Cibersegurança -->
+      <div class="sub-panel audit-panel">
+        <div class="audit-header">
+          <h3>Log de Segurança e Auditoria ADM</h3>
+          <button type="button" id="admClearLogsBtn" class="adm-btn adm-btn-ghost adm-btn-inline">Limpar Logs</button>
+        </div>
+        <div id="admAuditLogList" class="audit-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <p>&copy; <span id="footerYear">2026</span> TV Paz Angola. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Modal de Cadastro e Login do ADM -->
+  <div id="admAuthOverlay" class="adm-auth-overlay hidden" aria-modal="true" role="dialog">
+    <div class="adm-auth-card adm-secure-zone">
+      <div class="adm-auth-header">
+        <img src="logo.png" alt="Logo TV Paz Angola" class="adm-auth-logo" onerror="this.style.display='none'">
+        <h2 id="admAuthTitle">Acesso Administrativo</h2>
+        <p id="admAuthSubtitle">Faça o cadastro ou inicie sessão para gerir o painel.</p>
+      </div>
+
+      <!-- Cadastro Inicial / Atualização de Credenciais do ADM -->
+      <form id="admRegisterForm" class="adm-form hidden" autocomplete="off">
+        <div class="adm-field">
+          <label for="regAdminName">Nome do Administrador</label>
+          <input type="text" id="regAdminName" required minlength="3" maxlength="80" placeholder="Ex.: Director TV Paz">
+        </div>
+
+        <div class="adm-field">
+          <label for="regAdminUser">Utilizador ou E-mail de Acesso</label>
+          <input type="text" id="regAdminUser" required minlength="3" maxlength="100" placeholder="Ex.: admin@tvpaz.ao">
+        </div>
+
+        <div class="adm-field">
+          <label for="regAdminPin">Código PIN de Segurança (4 a 6 dígitos)</label>
+          <input type="password" id="regAdminPin" required pattern="\d{4,6}" maxlength="6" inputmode="numeric" placeholder="Ex.: 123456">
+        </div>
+
+        <div class="adm-field">
+          <label for="regAdminPass">Palavra-passe Forte (mín. 8 caracteres)</label>
+          <input type="password" id="regAdminPass" required minlength="8" maxlength="128" placeholder="Crie uma palavra-passe forte">
+        </div>
+
+        <div class="adm-field">
+          <label for="regAdminPassConfirm">Confirmar Palavra-passe</label>
+          <input type="password" id="regAdminPassConfirm" required minlength="8" maxlength="128" placeholder="Repita a palavra-passe">
+        </div>
+
+        <button type="submit" class="adm-btn adm-btn-primary">Guardar e Criar Conta ADM</button>
+      </form>
+
+      <!-- Iniciar Sessão do ADM -->
+      <form id="admLoginForm" class="adm-form hidden" autocomplete="off">
+        <div class="adm-field">
+          <label for="loginAdminUser">Utilizador ou E-mail</label>
+          <input type="text" id="loginAdminUser" required maxlength="100" placeholder="Digite o seu utilizador ou e-mail">
+        </div>
+
+        <div class="adm-field">
+          <label for="loginAdminPass">Palavra-passe</label>
+          <input type="password" id="loginAdminPass" required maxlength="128" placeholder="Digite a sua palavra-passe">
+        </div>
+
+        <div class="adm-field">
+          <label for="loginAdminPin">Código PIN de Segurança</label>
+          <input type="password" id="loginAdminPin" required pattern="\d{4,6}" maxlength="6" inputmode="numeric" placeholder="Digite o PIN">
+        </div>
+
+        <div id="admAuthFeedback" class="adm-feedback" role="alert"></div>
+
+        <button type="submit" id="admLoginBtn" class="adm-btn adm-btn-primary">Iniciar Sessão</button>
+      </form>
+
+      <div class="adm-auth-footer">
+        <button type="button" id="admCloseModalBtn" class="adm-btn adm-btn-ghost">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
