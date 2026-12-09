@@ -1,0 +1,26 @@
+{
+  "id": "https://lucas-32127.github.io/Tvpaz-oficial/",
+  "name": "TV Paz Angola — Levando Esperança, Fé e Amor a Todos!",
+  "short_name": "TV Paz Angola",
+  "description": "Promovendo e valorizando a arte gospel, em especial no canto coral, jornalismo e produção de eventos corais.",
+  "start_url": "/Tvpaz-oficial/index.html",
+  "scope": "/Tvpaz-oficial/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#1e1008",
+  "icons": [
+    {
+      "src": "/Tvpaz-oficial/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Tvpaz-oficial/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
